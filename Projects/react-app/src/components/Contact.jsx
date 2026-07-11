@@ -5,14 +5,14 @@ const CONTACT_INFO = [
   {
     icon: '📧',
     label: 'Email',
-    value: 'youremail@gmail.com',
-    href: 'mailto:youremail@gmail.com',
+    value: 'soburrr34@gmail.com',
+    href: 'mailto:soburrr34@gmail.com',
   },
   {
     icon: '📱',
     label: 'WhatsApp',
-    value: '+62 812 XXXX XXXX',
-    href: 'https://wa.me/62812XXXXXXXX',
+    value: '+62 81318656214',
+    href: 'https://wa.me/6281318656214',
   },
   {
     icon: '📍',
@@ -78,7 +78,7 @@ export default function Contact() {
             <p>Find me on</p>
             <div className="social-row">
               {/* ✏️ Replace '#' with your real links */}
-              <a href="#" target="_blank" rel="noreferrer" className="social-icon" aria-label="GitHub">GitHub</a>
+              <a href="https://github.com/soburrr34" target="_blank" rel="noreferrer" className="social-icon" aria-label="GitHub">GitHub</a>
               <a href="#" target="_blank" rel="noreferrer" className="social-icon" aria-label="LinkedIn">LinkedIn</a>
               <a href="#" target="_blank" rel="noreferrer" className="social-icon" aria-label="Instagram">Instagram</a>
             </div>
@@ -131,7 +131,7 @@ export default function Contact() {
           <button type="submit" className="btn btn--primary" style={{ width: '100%', justifyContent: 'center' }}>
             Send Message
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
             </svg>
           </button>
         </form>

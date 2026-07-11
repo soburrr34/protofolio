@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import profileImg from '../assets/profil sobur.jpeg';
 
 // ✏️ Edit your info here!
 const ABOUT = {
@@ -9,9 +10,9 @@ const ABOUT = {
     "When I'm not coding, I'm exploring new technologies, contributing to open-source projects, or sharing my knowledge with the dev community.",
   ],
   stats: [
-    { value: '10+', label: 'Projects Done' },
-    { value: '3+', label: 'Years Experience' },
-    { value: '5+', label: 'Tech Stacks' },
+    { value: '9+', label: 'Projects Done' },
+    { value: '1+', label: 'Years Experience' },
+    { value: '3', label: 'Bidang Keahlian' },
   ],
 };
 
@@ -33,8 +34,8 @@ export default function About() {
     <section className="section about" id="about" ref={ref}>
       <div className="section__inner">
         <div className="about__image reveal">
-          <div className="about__card-img">
-            <div className="about__emoji">🚀</div>
+          <div className="about__card-img" style={{ padding: 0, overflow: 'hidden' }}>
+            <img src={profileImg} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'relative', zIndex: 1 }} />
             <div className="about__glow" />
           </div>
         </div>
@@ -59,7 +60,7 @@ export default function About() {
           <a href="#" className="btn btn--primary" download>
             Download CV
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
             </svg>
           </a>
         </div>

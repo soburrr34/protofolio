@@ -18,7 +18,7 @@ export default function Navbar() {
     const onScroll = () => {
       setScrolled(window.scrollY > 50);
 
-      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'testimonials', 'contact'];
+      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && window.scrollY >= el.offsetTop - 120) {
@@ -40,7 +40,7 @@ export default function Navbar() {
   return (
     <nav className={`navbar${scrolled ? ' navbar--scrolled' : ''}`} id="navbar">
       <a className="navbar__logo" href="#home" onClick={() => handleNav('#home')}>
-        &lt;<span>Dev</span>/&gt;
+        <span>SR</span>
       </a>
 
       <ul className={`navbar__links${menuOpen ? ' open' : ''}`}>
