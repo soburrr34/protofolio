@@ -3,11 +3,6 @@ import { MessageSquare, X, Send, User, Bot, Loader2 } from 'lucide-react';
 import OpenAI from 'openai';
 import './Chatbot.css';
 
-const groq = new OpenAI({
-  apiKey: import.meta.env.VITE_GROQ_API_KEY,
-  baseURL: 'https://api.groq.com/openai/v1',
-  dangerouslyAllowBrowser: true // Required for client-side usage
-});
 
 const SYSTEM_PROMPT = `
 You are an AI assistant for a professional portfolio website. Your name is PortfolioBot.
@@ -50,8 +45,19 @@ export default function Chatbot() {
         userMessage
       ];
 
+      const apiKey = import.meta.env.VITE_GROQ_API_KEY;
+      if (!apiKey) {
+        throw new Error('API key not configured');
+      }
+
+      const groq = new OpenAI({
+        apiKey,
+        baseURL: 'https://api.groq.com/openai/v1',
+        dangerouslyAllowBrowser: true,
+      });
+
       const response = await groq.chat.completions.create({
-        model: 'llama-3.3-70b-versatile', // Fast Groq model
+        model: 'llama-3.3-70b-versatile',
         messages: apiMessages,
         temperature: 0.7,
         max_tokens: 250,
