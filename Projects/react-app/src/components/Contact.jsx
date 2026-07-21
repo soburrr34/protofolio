@@ -79,8 +79,8 @@ export default function Contact() {
             <div className="social-row">
               {/* ✏️ Replace '#' with your real links */}
               <a href="https://github.com/soburrr34" target="_blank" rel="noreferrer" className="social-icon" aria-label="GitHub">GitHub</a>
-              <a href="#" target="_blank" rel="noreferrer" className="social-icon" aria-label="LinkedIn">LinkedIn</a>
-              <a href="#" target="_blank" rel="noreferrer" className="social-icon" aria-label="Instagram">Instagram</a>
+              <a href="https://www.linkedin.com/in/sobur344/" target="_blank" rel="noreferrer" className="social-icon" aria-label="LinkedIn">LinkedIn</a>
+              <a href="https://www.instagram.com/shoburputra344/" target="_blank" rel="noreferrer" className="social-icon" aria-label="Instagram">Instagram</a>
             </div>
           </div>
         </div>

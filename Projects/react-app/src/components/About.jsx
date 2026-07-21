@@ -19,6 +19,7 @@ const ABOUT = {
 export default function About() {
   const ref = useRef(null);
 
+  // Scroll reveal
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
