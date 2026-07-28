@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
 import { MessageSquare, X, Send, User, Bot, Loader2 } from 'lucide-react';
-import OpenAI from 'openai';
 import './Chatbot.css';
 
 
@@ -45,35 +44,29 @@ export default function Chatbot() {
         userMessage
       ];
 
-      const apiKey = import.meta.env.VITE_GROQ_API_KEY;
-      if (!apiKey) {
-        throw new Error('API key not configured');
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: apiMessages }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || `Server error: ${response.status}`);
       }
 
-      const groq = new OpenAI({
-        apiKey,
-        baseURL: 'https://api.groq.com/openai/v1',
-        dangerouslyAllowBrowser: true,
-      });
+      const data = await response.json();
+      const aiResponse = data.choices[0].message.content;
 
-      const response = await groq.chat.completions.create({
-        model: 'llama-3.3-70b-versatile',
-        messages: apiMessages,
-        temperature: 0.7,
-        max_tokens: 250,
-      });
-
-      const aiResponse = response.choices[0].message.content;
-      
       setMessages((prev) => [
         ...prev,
         { role: 'assistant', content: aiResponse }
       ]);
     } catch (error) {
-      console.error('Error calling OpenAI:', error);
+      console.error('Error calling AI:', error);
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: `Oops! Error: ${error.message || 'Unknown error'}. Pastikan API Key di Vercel sudah benar dan sudah di-Redeploy.` }
+        { role: 'assistant', content: `Error: ${error.message}` }
       ]);
     } finally {
       setIsLoading(false);
