@@ -73,7 +73,7 @@ export default function Chatbot() {
       console.error('Error calling OpenAI:', error);
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: 'Oops! I encountered an error connecting to my brain. Please try again later.' }
+        { role: 'assistant', content: `Oops! Error: ${error.message || 'Unknown error'}. Pastikan API Key di Vercel sudah benar dan sudah di-Redeploy.` }
       ]);
     } finally {
       setIsLoading(false);
