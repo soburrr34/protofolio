@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+import logoImg from '../assets/logo sobur.png';
+
 const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
@@ -40,7 +42,7 @@ export default function Navbar() {
   return (
     <nav className={`navbar${scrolled ? ' navbar--scrolled' : ''}`} id="navbar">
       <a className="navbar__logo" href="#home" onClick={() => handleNav('#home')} style={{ display: 'flex', alignItems: 'center' }}>
-        <img src="/src/assets/logo sobur.png" alt="Logo" style={{ height: '40px', objectFit: 'contain' }} />
+        <img src={logoImg} alt="Logo" style={{ height: '40px', objectFit: 'contain' }} />
       </a>
 
       <ul className={`navbar__links${menuOpen ? ' open' : ''}`}>
